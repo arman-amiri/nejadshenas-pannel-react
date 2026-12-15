@@ -1,0 +1,12 @@
+.git
+.github
+.vscode
+.idea
+node_modules
+dist
+coverage
+*.log
+.env.local
+.env.*.local
+Dockerfile*
+docker-compose*.yml

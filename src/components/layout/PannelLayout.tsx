@@ -42,13 +42,13 @@ export function PannelLayout() {
   }, [authActions])
 
   return (
-    <div className="min-h-svh bg-background">
-      <header className="hidden h-16 items-center justify-between border-b border-border bg-surface px-6 md:flex">
+    <div className="min-h-svh bg-white ">
+      <header className="hidden h-16 items-center justify-between border-b border-border bg-white px-6 md:flex">
         <NavLink to={paths.pannel} className="font-bold text-primary">پنل مدیریت</NavLink>
         <span className="text-sm text-text-secondary">{user?.name} {user?.family}</span>
       </header>
 
-      <aside className="hidden w-56 border-l border-border bg-surface p-4 md:fixed md:right-0 md:top-16 md:block md:h-[calc(100vh-4rem)]">
+      <aside className="hidden w-56 border-l border-border bg-white p-4 md:fixed md:right-0 md:top-16 md:block md:h-[calc(100vh-4rem)]">
         <nav className="space-y-2">
           {menuItems.map((item) => (
             <NavLink
@@ -65,11 +65,11 @@ export function PannelLayout() {
         </nav>
       </aside>
 
-      <main className="pb-20 md:mr-56 md:pb-0">
+      <main className="pb-20 md:mr-56 md:pb-0 bg-white">
         {isRefreshing ? <div className="p-6 text-sm text-text-secondary">در حال دریافت اطلاعات...</div> : <Outlet />}
       </main>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-40 h-16 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 z-40 h-16 border-t border-border bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
         <div className="grid h-full grid-cols-5">
           {menuItems.map((item) => (
             <NavLink

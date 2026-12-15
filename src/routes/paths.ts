@@ -1,6 +1,7 @@
 export const paths = {
   login: '/login',
   home: '/',
-  pannel: '/pannel',
-  ads: '/pannel/ads',
+  pannel: '/panel',
+  ads: '/panel/ads',
+  latestUnpublishedAds: '/panel/ads/latest-unpublished',
 } as const

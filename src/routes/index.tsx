@@ -20,8 +20,18 @@ const PannelPage = lazy(async () => {
 })
 
 const AdsPage = lazy(async () => {
-  const module = await import('../pages/AdsPage')
+  const module = await import('../pages/ad/AdsPage')
   return { default: module.AdsPage }
+})
+
+const LatestUnpublishedAdsPage = lazy(async () => {
+  const module = await import('../pages/ad/LatestUnpublishedAdsPage')
+  return { default: module.LatestUnpublishedAdsPage }
+})
+
+const AdDetailPage = lazy(async () => {
+  const module = await import('../pages/ad/AdDetailPage')
+  return { default: module.AdDetailPage }
 })
 
 const SectionPage = lazy(async () => {
@@ -63,11 +73,32 @@ export const appRouter = createBrowserRouter([
           },
           {
             path: 'ads',
-            element: (
-              <Suspense fallback={null}>
-                <AdsPage />
-              </Suspense>
-            ),
+            children: [
+              {
+                index: true,
+                element: (
+                  <Suspense fallback={null}>
+                    <AdsPage />
+                  </Suspense>
+                ),
+              },
+              {
+                path: 'latest-unpublished',
+                element: (
+                  <Suspense fallback={null}>
+                    <LatestUnpublishedAdsPage />
+                  </Suspense>
+                ),
+              },
+              {
+                path: ':shortLink',
+                element: (
+                  <Suspense fallback={null}>
+                    <AdDetailPage />
+                  </Suspense>
+                ),
+              },
+            ],
           },
           {
             path: 'users',
