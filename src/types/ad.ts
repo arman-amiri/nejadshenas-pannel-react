@@ -98,3 +98,27 @@ export interface UpdateAdStatusPayload {
   status: AdStatusValue
   reason?: string
 }
+
+export interface ReportedAdSummary {
+  id: number
+  title: string
+  shortLink: string
+}
+
+export interface ReportedAd {
+  id: number
+  reason: string
+  createdAt: string
+  ad: ReportedAdSummary
+}
+
+export interface ReportedAdsData {
+  items: ReportedAd[]
+  pagination: Pagination
+}
+
+export interface ReportedAdsResponse {
+  statusCode: number
+  message: string
+  data: ReportedAdsData
+}

@@ -3,6 +3,7 @@ import type {
   AdDetailResponse,
   AdStatusValue,
   LatestUnpublishedAdsResponse,
+  ReportedAdsResponse,
   UpdateAdStatusPayload,
 } from '../types/ad'
 
@@ -13,6 +14,18 @@ export async function getLatestUnpublishedAds(
 ): Promise<LatestUnpublishedAdsResponse> {
   const response = await axiosClient.get<LatestUnpublishedAdsResponse>(
     '/panel/ads/latest-unpublished',
+    { params: { page, limit }, signal },
+  )
+  return response.data
+}
+
+export async function getReportedAds(
+  page = 1,
+  limit = 20,
+  signal?: AbortSignal,
+): Promise<ReportedAdsResponse> {
+  const response = await axiosClient.get<ReportedAdsResponse>(
+    '/panel/ads/reported',
     { params: { page, limit }, signal },
   )
   return response.data

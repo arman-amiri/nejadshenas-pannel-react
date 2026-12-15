@@ -34,6 +34,11 @@ const AdDetailPage = lazy(async () => {
   return { default: module.AdDetailPage }
 })
 
+const ReportedAdsPage = lazy(async () => {
+  const module = await import('../pages/ad/ReportedAdsPage')
+  return { default: module.ReportedAdsPage }
+})
+
 const SectionPage = lazy(async () => {
   const module = await import('../pages/SectionPage')
   return { default: module.SectionPage }
@@ -87,6 +92,14 @@ export const appRouter = createBrowserRouter([
                 element: (
                   <Suspense fallback={null}>
                     <LatestUnpublishedAdsPage />
+                  </Suspense>
+                ),
+              },
+              {
+                path: 'reported',
+                element: (
+                  <Suspense fallback={null}>
+                    <ReportedAdsPage />
                   </Suspense>
                 ),
               },
