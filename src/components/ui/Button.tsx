@@ -21,7 +21,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       aria-invalid={error ? 'true' : undefined}
       aria-describedby={error ? `${props.id}-error` : helperText ? `${props.id}-helper` : undefined}
       className={cn(
-        'inline-flex h-12 w-full items-center justify-center rounded-xl px-5 text-base font-medium transition',
+        'inline-flex h-12 w-full items-center justify-center rounded-xl px-5 text-sm font-medium transition md:text-base',
         'focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60',
         variant === 'primary'
           ? 'bg-primary text-on-primary hover:bg-primary/90 focus:ring-primary/30'

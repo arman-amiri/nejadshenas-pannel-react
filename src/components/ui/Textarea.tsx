@@ -16,7 +16,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     return (
       <div className="w-full space-y-2 text-right">
-        <label htmlFor={id} className="block text-sm font-medium text-text">
+        <label htmlFor={id} className="block text-xs font-medium text-text md:text-sm">
           {label}
           {required ? <span className="mr-1 text-error">*</span> : null}
         </label>
@@ -38,9 +38,9 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           {...props}
         />
         {error ? (
-          <p id={`${id}-error`} className="text-sm text-error" role="alert">{error}</p>
+          <p id={`${id}-error`} className="text-xs text-error md:text-sm" role="alert">{error}</p>
         ) : helperText ? (
-          <p id={`${id}-helper`} className="text-sm text-text-muted">{helperText}</p>
+          <p id={`${id}-helper`} className="text-xs text-text-muted md:text-sm">{helperText}</p>
         ) : null}
       </div>
     )

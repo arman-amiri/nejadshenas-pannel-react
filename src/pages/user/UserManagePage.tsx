@@ -29,7 +29,7 @@ export function UserManagePage() {
               <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-light-blue text-lg text-primary" aria-hidden="true">
                 {section.icon}
               </span>
-              <h2 className="text-sm font-medium text-text">{section.title}</h2>
+              <h2 className="text-xs md:text-sm  text-text">{section.title}</h2>
             </div>
             <span className="mt-4 text-sm text-primary">مشاهده ←</span>
           </Link>

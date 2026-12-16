@@ -12,6 +12,39 @@ export interface PanelUserSummary {
   adCreationReason: string | null
 }
 
+export interface BanPanelUserPayload {
+  blockedUntil: string
+  reason: string
+}
+
+export interface BanPanelUserResponse {
+  statusCode: number
+  message: string
+  data: PanelUserSummary
+}
+
+export interface UpdatePanelUserChatAccessPayload {
+  enabled: boolean
+  reason?: string | null
+}
+
+export interface UpdatePanelUserChatAccessResponse {
+  statusCode: number
+  message: string
+  data: PanelUserSummary
+}
+
+export interface UpdatePanelUserAdCreationPayload {
+  enabled: boolean
+  reason?: string | null
+}
+
+export interface UpdatePanelUserAdCreationResponse {
+  statusCode: number
+  message: string
+  data: PanelUserSummary
+}
+
 export interface PanelUserListFilters {
   id?: number
   mobile?: string

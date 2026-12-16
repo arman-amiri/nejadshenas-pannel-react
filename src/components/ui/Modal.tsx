@@ -57,7 +57,7 @@ export function Modal({
         aria-labelledby={titleId}
         className={cn('w-full max-w-sm rounded-2xl bg-surface p-5 shadow-xl', className)}
       >
-        <h2 id={titleId} className="mb-2 text-lg font-bold text-text">{title}</h2>
+        <h2 id={titleId} className="mb-2 text-base font-bold text-text md:text-lg">{title}</h2>
         {children}
       </div>
     </div>,

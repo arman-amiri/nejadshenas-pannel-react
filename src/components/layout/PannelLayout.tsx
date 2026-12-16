@@ -9,7 +9,7 @@ const menuItems = [
   { to: `${paths.pannel}/users`, label: 'کاربران', icon: '◉' },
   { to: `${paths.pannel}/chat`, label: 'چت', icon: '◌' },
   { to: `${paths.pannel}/payments`, label: 'پرداخت ها', icon: '◆' },
-  { to: `${paths.pannel}/more`, label: 'بیشتر', icon: '•••' },
+  { to: paths.panelConfig, label: 'تنظیمات', icon: '⚙' },
 ] as const
 
 export function PannelLayout() {

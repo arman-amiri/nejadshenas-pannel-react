@@ -128,7 +128,7 @@ export function AdDetailPage() {
               <p className="mb-5 whitespace-pre-line text-sm font-light leading-7 text-text-secondary">{ad.description}</p>
 
               <div className="grid gap-3 rounded-xl bg-surface-muted p-4 text-sm md:grid-cols-2">
-                <p><span className="text-text-secondary">قیمت: </span><span className="font-medium text-primary">{formatPrice(ad)}</span></p>
+                <p><span className="text-text-secondary">قیمت: </span><span className=" text-primary">{formatPrice(ad)}</span></p>
                 <p><span className="text-text-secondary">دسته: </span>{ad.category.title}</p>
                 <p><span className="text-text-secondary">موقعیت: </span>{ad.location.title}</p>
                 <p><span className="text-text-secondary">کاربر: </span>{ad.user.name} {ad.user.family}</p>

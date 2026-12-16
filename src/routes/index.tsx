@@ -74,6 +74,11 @@ const SectionPage = lazy(async () => {
   return { default: module.SectionPage }
 })
 
+const PanelConfigPage = lazy(async () => {
+  const module = await import('../pages/panel-config/PanelConfigPage')
+  return { default: module.PanelConfigPage }
+})
+
 function LegacyAdDetailRedirect() {
   const { shortLink } = useParams<{ shortLink: string }>()
   const location = useLocation()
@@ -244,7 +249,7 @@ export const appRouter = createBrowserRouter([
             path: 'more',
             element: (
               <Suspense fallback={null}>
-                <SectionPage title="بیشتر" />
+                <PanelConfigPage />
               </Suspense>
             ),
           },

@@ -1,5 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { paths } from '../../routes/paths'
+import { UserCapabilitiesPage } from './UserCapabilitiesPage'
 import { userManagementSections } from './userManagementSections'
 
 export function UserManagementActionPage() {
@@ -8,6 +9,10 @@ export function UserManagementActionPage() {
 
   if (!userId || !/^[1-9]\d*$/.test(userId) || !selectedSection) {
     return <Navigate to={paths.allUsers} replace />
+  }
+
+  if (selectedSection.id === 'capabilities') {
+    return <UserCapabilitiesPage userId={userId} />
   }
 
   return (
@@ -19,7 +24,7 @@ export function UserManagementActionPage() {
         ← بازگشت به مدیریت کاربر
       </Link>
       <div className="rounded-2xl border border-border bg-surface p-6">
-        <h1 className="mb-3 text-xl font-bold text-text">{selectedSection.title}</h1>
+        <h1 className="mb-3 text-sm font-bold text-text">{selectedSection.title}</h1>
         <p className="text-sm text-text-secondary">
           این بخش برای کاربر #{userId} هنوز پیاده‌سازی نشده است.
         </p>

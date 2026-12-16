@@ -131,9 +131,9 @@ export function LatestUnpublishedAdsPage() {
                   </div>
                   <p className="mb-3 line-clamp-2 min-h-10 text-sm leading-5 text-text-secondary">{ad.description}</p>
                   <div className="space-y-1.5 text-sm">
-                    <p className="font-medium text-primary">{formatPrice(ad)}</p>
+                    <p className=" text-primary">{formatPrice(ad)}</p>
                     <p className="text-text-secondary">
-                      وضعیت: <span className="font-medium text-text">{getAdStatusLabel(ad.status)}</span>
+                      وضعیت: <span className=" text-text">{getAdStatusLabel(ad.status)}</span>
                     </p>
                     <p className="text-text-secondary">دسته: {ad.category.title}</p>
                     <p className="text-text-secondary">موقعیت: {ad.location.title}</p>

@@ -14,7 +14,7 @@ export function UsersPage() {
             <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-light-blue text-lg text-primary" aria-hidden="true">
               ◉
             </span>
-            <h2 className="font-medium text-text">لیست کاربران</h2>
+            <h2 className=" text-text">لیست کاربران</h2>
           </div>
           <span className="mt-4 text-sm text-primary">مشاهده کاربران ←</span>
         </Link>
