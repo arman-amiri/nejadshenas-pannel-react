@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { getAdByShortLink, updateAdStatus } from '../../services/adService'
-import { AdStatus } from '../../types/ad'
-import type { Ad, AdStatusValue } from '../../types/ad'
-import { paths } from '../../routes/paths'
-import { Button } from '../../components/ui/Button'
-import { Textarea } from '../../components/ui/Textarea'
-import { Modal } from '../../components/ui/Modal'
-import { getAdStatusLabel } from '../../utils/adStatus'
+import { getAdByShortLink, updateAdStatus } from '../../../services/adService'
+import { AdStatus } from '../../../types/ad'
+import type { Ad, AdStatusValue } from '../../../types/ad'
+import { paths } from '../../../routes/paths'
+import { Button } from '../../../components/ui/Button'
+import { Textarea } from '../../../components/ui/Textarea'
+import { Modal } from '../../../components/ui/Modal'
+import { getAdStatusLabel } from '../../../utils/adStatus'
 
 function getImageUrl(ad: Ad): string | null {
   return ad.mainImage?.url ?? ad.mainImage?.path ?? ad.mainImage?.src
@@ -36,7 +36,7 @@ export function AdDetailPage() {
   const [rejectReason, setRejectReason] = useState('')
   const [rejectReasonError, setRejectReasonError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
-  console.log('dvdvdvdv');
+
   useEffect(() => {
     if (!shortLink) return
     const routeShortLink = shortLink
@@ -47,7 +47,6 @@ export function AdDetailPage() {
       setError('')
       try {
         const response = await getAdByShortLink(routeShortLink, controller.signal)
-        console.log('Ad data:', response.data) // Log the ad data for debugging
         setAd(response.data)
       } catch {
         if (!controller.signal.aborted) setError('دریافت اطلاعات آگهی با خطا مواجه شد.')
@@ -93,8 +92,8 @@ export function AdDetailPage() {
   const imageUrl = ad ? getImageUrl(ad) : null
 
   return (
-    <section className="mx-auto max-w-4xl p-4  md:p-8">
-      <Link to={paths.latestUnpublishedAds} className="mb-4 inline-block text-sm  text-text">
+    <section className="mx-auto max-w-4xl p-4 md:p-8">
+      <Link to={paths.latestUnpublishedAds} className="mb-4 inline-block text-sm text-text">
         بازگشت
       </Link>
 
@@ -110,7 +109,7 @@ export function AdDetailPage() {
 
       {!isLoading && !error && ad && (
         <>
-          <article className="overflow-hidden ">
+          <article className="overflow-hidden">
             {imageUrl ? (
               <img src={imageUrl} alt={ad.title} className="h-64 w-full object-cover md:h-96" />
             ) : (
@@ -126,7 +125,7 @@ export function AdDetailPage() {
                   <span className="shrink-0 rounded-full bg-primary/10 px-3 py-1 text-xs text-primary">ویژه</span>
                 )}
               </div>
-              <p className="mb-5 whitespace-pre-line leading-7 text-sm font-light text-text-secondary">{ad.description}</p>
+              <p className="mb-5 whitespace-pre-line text-sm font-light leading-7 text-text-secondary">{ad.description}</p>
 
               <div className="grid gap-3 rounded-xl bg-surface-muted p-4 text-sm md:grid-cols-2">
                 <p><span className="text-text-secondary">قیمت: </span><span className="font-medium text-primary">{formatPrice(ad)}</span></p>
@@ -138,6 +137,7 @@ export function AdDetailPage() {
               </div>
             </div>
           </article>
+
           {ad.status === AdStatus.CREATED && (
             <div className="sticky bottom-20 mt-50 grid grid-cols-2 gap-3 rounded-2xl border border-border bg-surface p-3 shadow-lg md:bottom-4">
               <Button
@@ -186,11 +186,7 @@ export function AdDetailPage() {
           </div>
         )}
         <div className="grid grid-cols-2 gap-3">
-          <Button
-            variant="outline"
-            onClick={closeStatusModal}
-            disabled={isSubmitting}
-          >
+          <Button variant="outline" onClick={closeStatusModal} disabled={isSubmitting}>
             انصراف
           </Button>
           <Button onClick={() => void confirmStatusChange()} loading={isSubmitting}>

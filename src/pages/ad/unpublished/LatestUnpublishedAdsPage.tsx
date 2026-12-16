@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { getLatestUnpublishedAds } from '../../services/adService'
-import type { Ad } from '../../types/ad'
-import { paths } from '../../routes/paths'
-import { Button } from '../../components/ui/Button'
-import { getAdStatusLabel } from '../../utils/adStatus'
+import { getLatestUnpublishedAds } from '../../../services/adService'
+import type { Ad } from '../../../types/ad'
+import { paths } from '../../../routes/paths'
+import { Button } from '../../../components/ui/Button'
+import { getAdStatusLabel } from '../../../utils/adStatus'
 
 function getImageUrl(ad: Ad): string | null {
   return ad.mainImage?.url ?? ad.mainImage?.path ?? ad.mainImage?.src
@@ -112,7 +112,7 @@ export function LatestUnpublishedAdsPage() {
             return (
               <Link
                 key={ad.id}
-                to={`${paths.ads}/${ad.shortLink}`}
+                to={`${paths.latestUnpublishedAds}/${encodeURIComponent(ad.shortLink)}`}
                 className="overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition hover:border-primary/30"
               >
                 {imageUrl ? (

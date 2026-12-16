@@ -1,11 +1,26 @@
 import { axiosClient } from '../api/axiosClient'
 import type {
   AdDetailResponse,
+  AllAdsResponse,
   AdStatusValue,
   LatestUnpublishedAdsResponse,
+  PanelAdFilters,
   ReportedAdsResponse,
   UpdateAdStatusPayload,
 } from '../types/ad'
+
+export async function getAllAds(
+  page = 1,
+  limit = 20,
+  filters: PanelAdFilters = {},
+  signal?: AbortSignal,
+): Promise<AllAdsResponse> {
+  const response = await axiosClient.get<AllAdsResponse>('/panel/ads', {
+    params: { page, limit, ...filters },
+    signal,
+  })
+  return response.data
+}
 
 export async function getLatestUnpublishedAds(
   page = 1,

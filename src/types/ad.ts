@@ -94,6 +94,32 @@ export const AdStatus = {
 
 export type AdStatusValue = (typeof AdStatus)[keyof typeof AdStatus]
 
+export interface PanelAdFilters {
+  id?: number
+  categoryId?: number
+  locationId?: number
+  creatorId?: number
+  publishByUserId?: number
+  showMobile?: boolean
+  activeChat?: boolean
+  status?: AdStatusValue
+  price?: number
+  priceType?: 'contract' | 'free'
+  isPremium?: boolean
+  isPremiumRequested?: boolean
+  description?: string
+  title?: string
+}
+
+export interface AllAdsResponse {
+  statusCode: number
+  message: string
+  data: {
+    items: Ad[]
+    pagination: Pagination
+  }
+}
+
 export interface UpdateAdStatusPayload {
   status: AdStatusValue
   reason?: string
