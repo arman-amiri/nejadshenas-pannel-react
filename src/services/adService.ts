@@ -1,6 +1,7 @@
 import { axiosClient } from '../api/axiosClient'
 import type {
   AdDetailResponse,
+  AdHistoryResponse,
   AllAdsResponse,
   AdStatusValue,
   LatestUnpublishedAdsResponse,
@@ -52,6 +53,17 @@ export async function getAdByShortLink(
 ): Promise<AdDetailResponse> {
   const response = await axiosClient.get<AdDetailResponse>(
     `/panel/ads/${encodeURIComponent(shortLink)}`,
+    { signal },
+  )
+  return response.data
+}
+
+export async function getAdHistory(
+  shortLink: string,
+  signal?: AbortSignal,
+): Promise<AdHistoryResponse> {
+  const response = await axiosClient.get<AdHistoryResponse>(
+    `/panel/ads/${encodeURIComponent(shortLink)}/history`,
     { signal },
   )
   return response.data

@@ -117,7 +117,19 @@ export function AllAdsPage() {
 
       {!isLoading && !error && ads.length > 0 && (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {ads.map((ad) => <AllAdCard key={ad.id} ad={ad} />)}
+          {ads.map((ad) => (
+            <AllAdCard
+              key={ad.id}
+              ad={ad}
+              onRejected={(adId) => {
+                setAds((currentAds) => currentAds.map((currentAd) => (
+                  currentAd.id === adId
+                    ? { ...currentAd, status: 'rejected' }
+                    : currentAd
+                )))
+              }}
+            />
+          ))}
         </div>
       )}
 

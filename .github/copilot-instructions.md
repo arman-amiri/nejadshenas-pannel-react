@@ -211,13 +211,12 @@ Constraints:
 
 Output: the file tree first, then each file in its own code block with its path as the heading. Finish with a short list of key design decisions and any packages I need to install.
 
-
-
 Act as a senior React engineer. Add production-ready form and input error handling to my React 18 + TypeScript app (client-side only, no Next.js). I already have an Axios client with a normalized `ApiError { message, status, code, details }` and TanStack Query v5 hooks (see `src/api` and `src/hooks`).
 
 Stack: React Hook Form, Zod, @hookform/resolvers, TanStack Query v5, Axios. Styling: [Tailwind / CSS Modules / MUI].
 
 Requirements:
+
 1. `src/schemas/userSchema.ts`: Zod schema for a user form (name, email, password, confirmPassword) with clear, user-friendly messages and a `.refine` for password match. Export the inferred type with `z.infer`.
 2. `src/components/form/FormField.tsx`: reusable typed input component that works with React Hook Form (`register` or `Controller`) and shows label, helper text, and error message.
    - Accessibility: `aria-invalid`, `aria-describedby`, error message with `role="alert"`, unique ids via `useId`.
@@ -236,6 +235,7 @@ Requirements:
 7. Add a short example test with React Testing Library: shows validation errors on empty submit, and shows a server field error when the API returns 422.
 
 Constraints:
+
 - Strict TypeScript, no `any`; use `unknown` + type guards for caught errors
 - Generic, typed components (`FieldValues`, `Path<T>`) so the form components are reusable
 - Clean, minimal code, comments only where the logic isn't obvious
@@ -248,6 +248,7 @@ Act as a senior React engineer. Add Zustand for client-side state management to 
 Stack: React 18, TypeScript (strict), Zustand v5, Axios, TanStack Query v5, React Router. Bundler: [Vite/CRA].
 
 Requirements:
+
 1. `src/stores/authStore.ts`:
    - Separate `AuthState` and `AuthActions` types, `initialState` constant
    - State: `user: User | null`, `accessToken: string | null`
@@ -264,6 +265,7 @@ Requirements:
 8. Tests (Vitest + React Testing Library): reset the store in `beforeEach` via `setState(initialState, true)`; test `setSession`, `logout`, the `isAuthenticated` selector, and that the persisted slice excludes the access token.
 
 Constraints:
+
 - Strict TypeScript, no `any`
 - Always use selectors, never `useStore()` without one
 - Small feature-based stores, no single global store
@@ -272,3 +274,60 @@ Constraints:
 - Do not duplicate TanStack Query data in Zustand
 
 Output: the file tree first, then each file in its own code block with its path as the heading. Finish with the packages to install and a short list of key design decisions.
+
+# GitHub Copilot Instructions — React + TypeScript
+
+این پروژه از React + TypeScript + Tailwind استفاده می‌کند. هنگام تولید یا ویرایش کد، قوانین زیر را رعایت کن.
+
+---
+
+## 1. Memoization & Derived State
+
+- هر مقدار مشتق‌شده (derived) که از props/state محاسبه می‌شود و شامل `filter` / `sort` / `map` / `Set` / `reduce` است را با `useMemo` بپوشان.
+
+```ts
+// ❌ bad
+const items = ad ? buildMedia(ad) : []
+
+// ✅ good
+const items = useMemo(() => (ad ? buildMedia(ad) : []), [ad])
+
+// ❌ bad
+const canReject = ad && ad.status !== AdStatus.REJECTED
+
+// ✅ good
+const canReject = Boolean(ad && ad.status !== AdStatus.REJECTED && ...)
+
+
+
+
+
+// ❌ bad: Number('') === 0
+const price = Number(ad.price)
+
+// ✅ good
+const raw = String(ad.price ?? '').trim()
+if (!raw) return '—'
+const price = Number(raw)
+if (!Number.isFinite(price)) return raw
+```
+
+
+
+// ❌ bad: اگر ad.video باشد ولی URL نداشته باشد، fallback نمی‌شود
+const videoFile = ad.video ?? ad.files.find(isVideoFile) ?? null
+
+// ✅ good
+const videoFile =
+  (ad.video && getFileUrl(ad.video) ? ad.video : null)
+  ?? ad.files.find(isVideoFile)
+  ?? null
+
+
+
+
+  // ❌ bad
+key={`image-${file.id}-${url}`}
+
+// ✅ good
+key={file.id}

@@ -5,6 +5,7 @@ export interface AdCategory {
   slug: string
   priority: number
   active: number
+  parent: AdCategory | null
 }
 
 export interface AdLocation {
@@ -14,6 +15,7 @@ export interface AdLocation {
   parent: number | null
   latitude: number
   longitude: number
+  parentLocation: AdLocation | null
 }
 
 export interface AdCreator {
@@ -28,6 +30,8 @@ export interface AdCreator {
 
 export interface AdFile {
   id: number
+  storedName?: string
+  adId?: number
   url?: string
   path?: string
   src?: string
@@ -54,6 +58,7 @@ export interface Ad {
   video: AdFile | null
   category: AdCategory
   location: AdLocation
+
   user: AdCreator
 }
 
@@ -79,6 +84,33 @@ export interface AdDetailResponse {
   statusCode: number
   message: string
   data: Ad
+}
+
+export interface AdHistoryActor {
+  id: number
+  name: string
+  family: string
+  mobile: string
+}
+
+export interface AdHistoryItem {
+  id: number
+  adId: number
+  actorId: number
+  action: string
+  previousStatus: string
+  newStatus: string
+  reason: string | null
+  changes: unknown
+  paymentId: number | null
+  createdAt: string
+  actor: AdHistoryActor
+}
+
+export interface AdHistoryResponse {
+  statusCode: number
+  message: string
+  data: AdHistoryItem[]
 }
 
 export const AdStatus = {

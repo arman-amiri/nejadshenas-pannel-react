@@ -29,6 +29,11 @@ const AllAdsPage = lazy(async () => {
   return { default: module.AllAdsPage }
 })
 
+const AllAdDetailPage = lazy(async () => {
+  const module = await import('../pages/ad/all-ad/AdDetailPage')
+  return { default: module.AdDetailPage }
+})
+
 const LatestUnpublishedAdsPage = lazy(async () => {
   const module = await import('../pages/ad/unpublished/LatestUnpublishedAdsPage')
   return { default: module.LatestUnpublishedAdsPage }
@@ -138,11 +143,24 @@ export const appRouter = createBrowserRouter([
               },
               {
                 path: 'all-ad',
-                element: (
-                  <Suspense fallback={null}>
-                    <AllAdsPage />
-                  </Suspense>
-                ),
+                children: [
+                  {
+                    index: true,
+                    element: (
+                      <Suspense fallback={null}>
+                        <AllAdsPage />
+                      </Suspense>
+                    ),
+                  },
+                  {
+                    path: ':shortLink',
+                    element: (
+                      <Suspense fallback={null}>
+                        <AllAdDetailPage />
+                      </Suspense>
+                    ),
+                  },
+                ],
               },
               {
                 path: 'latest-unpublished',
