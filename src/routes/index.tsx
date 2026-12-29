@@ -74,14 +74,19 @@ const UserManagementActionPage = lazy(async () => {
   return { default: module.UserManagementActionPage }
 })
 
-const SectionPage = lazy(async () => {
-  const module = await import('../pages/SectionPage')
-  return { default: module.SectionPage }
-})
-
 const PanelConfigPage = lazy(async () => {
   const module = await import('../pages/panel-config/PanelConfigPage')
   return { default: module.PanelConfigPage }
+})
+
+const PanelPaymentsPage = lazy(async () => {
+  const module = await import('../pages/payment/PanelPaymentsPage')
+  return { default: module.PanelPaymentsPage }
+})
+
+const PanelChatsPage = lazy(async () => {
+  const module = await import('../pages/chat/PanelChatsPage')
+  return { default: module.PanelChatsPage }
 })
 
 function LegacyAdDetailRedirect() {
@@ -251,7 +256,7 @@ export const appRouter = createBrowserRouter([
             path: 'chat',
             element: (
               <Suspense fallback={null}>
-                <SectionPage title="چت" />
+                <PanelChatsPage />
               </Suspense>
             ),
           },
@@ -259,7 +264,7 @@ export const appRouter = createBrowserRouter([
             path: 'payments',
             element: (
               <Suspense fallback={null}>
-                <SectionPage title="پرداخت ها" />
+                <PanelPaymentsPage />
               </Suspense>
             ),
           },

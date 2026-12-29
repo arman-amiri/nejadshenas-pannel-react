@@ -350,7 +350,7 @@ export function AdDetailPage() {
                 </p>
                 <p className="flex w-full items-center justify-between border-b border-black/10 py-2">
                   <span className="text-text-secondary">دسته</span>
-                  <span>{ad.category.title} / {ad.category?.parent?.title}</span>
+                  <span >{ad.category.title} / {ad.category?.parent?.title}</span>
                 </p>
                 <p className="flex w-full items-center justify-between border-b border-black/10 py-2">
                   <span className="text-text-secondary">موقعیت</span>

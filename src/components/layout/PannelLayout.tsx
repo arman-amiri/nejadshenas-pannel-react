@@ -7,8 +7,8 @@ import { paths } from '../../routes/paths'
 const menuItems = [
   { to: paths.ads, label: 'آگهی ها', icon: '▦' },
   { to: `${paths.pannel}/users`, label: 'کاربران', icon: '◉' },
-  { to: `${paths.pannel}/chat`, label: 'چت', icon: '◌' },
-  { to: `${paths.pannel}/payments`, label: 'پرداخت ها', icon: '◆' },
+  { to: paths.chats, label: 'چت', icon: '◌' },
+  { to: paths.payments, label: 'پرداخت ها', icon: '◆' },
   { to: paths.panelConfig, label: 'تنظیمات', icon: '⚙' },
 ] as const
 

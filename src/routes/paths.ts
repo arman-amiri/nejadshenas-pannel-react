@@ -8,5 +8,7 @@ export const paths = {
   reportedAds: '/panel/ads/reported',
   users: '/panel/users',
   allUsers: '/panel/users/all-users',
+  chats: '/panel/chat',
+  payments: '/panel/payments',
   panelConfig: '/panel/more',
 } as const
