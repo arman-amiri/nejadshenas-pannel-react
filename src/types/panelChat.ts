@@ -28,6 +28,7 @@ export interface PanelChat {
   }
   adOwner: PanelChatUser | null
   userDetails: PanelChatUser[]
+  onlineUserIds?: string[]
   lastMessage?: {
     type?: ChatMessageType
     text?: string | null

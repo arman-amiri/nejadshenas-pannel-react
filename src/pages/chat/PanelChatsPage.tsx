@@ -224,9 +224,16 @@ export function PanelChatsPage() {
                 >
                   <div className="w-full min-w-0">
                     <div className="flex items-start justify-between gap-2">
-                      <span className="truncate font-bold text-text">
-                        {chat.ad.title || 'گفتگو درباره آگهی'}
-                      </span>
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span className="truncate font-bold text-text">
+                          {chat.ad.title || 'گفتگو درباره آگهی'}
+                        </span>
+                        {chat.onlineUserIds?.length ? (
+                          <span className="shrink-0 rounded-full bg-success/10 px-2 py-0.5 text-[10px] text-success">
+                            آنلاین
+                          </span>
+                        ) : null}
+                      </div>
                       <span className="shrink-0 text-[11px] text-text-secondary">
                         {formatDate(chat.updatedAt)}
                       </span>
@@ -239,6 +246,7 @@ export function PanelChatsPage() {
                         <p key={user.id} className="truncate">
                           {user.name} {user.family} · {user.mobile}
                           {chat.adOwner?.id === user.id ? ' · صاحب آگهی' : ''}
+                          {chat.onlineUserIds?.includes(String(user.id)) ? ' · آنلاین' : ''}
                         </p>
                       ))}
                     </div>

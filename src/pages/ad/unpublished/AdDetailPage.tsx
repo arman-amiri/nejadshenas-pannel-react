@@ -138,7 +138,11 @@ export function AdDetailPage() {
             </div>
           </article>
 
-          {ad.status === AdStatus.CREATED && (
+          {(
+            ad.status === AdStatus.CREATED ||
+            ad.status === AdStatus.UPDATED ||
+            ad.status === AdStatus.PAID
+          ) && (
             <div className="sticky bottom-20 mt-50 grid grid-cols-2 gap-3 rounded-2xl border border-border bg-surface p-3 shadow-lg md:bottom-4">
               <Button
                 variant="outline"
